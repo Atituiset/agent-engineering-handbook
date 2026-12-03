@@ -1,0 +1,8 @@
+{
+  "commands": [
+    {"argv": ["python", "-m", "unittest", "tests.test_app"], "cwd": "."}
+  ],
+  "claims": [
+    {"statement": "add 是对的，但没有行号"}
+  ]
+}

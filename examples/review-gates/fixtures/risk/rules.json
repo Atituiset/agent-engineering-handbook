@@ -1,0 +1,30 @@
+{
+  "bot_approvals_count": false,
+  "approval_covers_one_commit": true,
+  "agent_pr_operator_is_required_reviewer": true,
+  "tiers": {
+    "low": {
+      "required_humans": 0,
+      "globs": [
+        "docs/**",
+        "examples/**",
+        "*.md",
+        "**/*.md"
+      ]
+    },
+    "medium": {
+      "required_humans": 1,
+      "default": true
+    },
+    "high": {
+      "required_humans": 2,
+      "globs": [
+        ".github/workflows/**",
+        ".github/CODEOWNERS",
+        "**/auth/**",
+        "**/billing/**",
+        "**/secrets/**"
+      ]
+    }
+  }
+}

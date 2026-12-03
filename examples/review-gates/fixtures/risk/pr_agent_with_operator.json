@@ -1,0 +1,9 @@
+{
+  "commit": "ddd444",
+  "author_type": "agent",
+  "operator": "alice",
+  "changed_files": ["src/app.py"],
+  "approvals": [
+    {"reviewer": "alice", "type": "human", "commit": "ddd444"}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "commit": "eee555",
+  "author_type": "human",
+  "changed_files": ["src/app.py"],
+  "approvals": [
+    {"reviewer": "alice", "type": "human", "commit": "old000"}
+  ]
+}

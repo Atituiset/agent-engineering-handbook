@@ -131,13 +131,17 @@ Skills 用「文件夹 + SKILL.md + 脚本/资源」承载程序性知识，模�
 `厂商自报、尚未独立验证（90%、+10 分等数字）`
 
 ### AN19 · How the Claude Code team does code review {#an19}
-**作者**：Addy Osmani、Morgan Westlee Lunt、Qing Wang（claude.dev 博客）｜**日期**：2026-10-15｜[原文](https://claude.dev/blog/solving-code-review-at-anthropic/)
+**作者**：Addy Osmani、Morgan Westlee Lunt、Qing Wang（claude.dev 博客）｜**日期**：2026-10-15｜[原文](https://claude.dev/blog/solving-code-review-at-anthropic/)｜Addy Osmani 改写的 [X 长文](https://x.com/addyosmani/status/2114604912520921136)（2026-10-26）
 
-文中称 Anthropic monorepo 每日落地变更从 5 月约 2,500 增至 9 月 30,000 以上；6–9 月 Claude Code 仓库合并 PR 翻倍、回滚占比下降 40% 以上。做法是「多层而非单一闸门」：作者先自证、每个 PR 先过 AI 评审（多个智能体找 bug、另一组投票确认才发布）、可阻断的安全评审、lint/类型/测试/构建、按风险分级的人工审批、以及一键回滚。把「是否有人读过代码」换成「这次变更可能出什么错、哪道检查最合适」。
+文中称 Claude 写了 Claude Code 约 90% 的代码。Anthropic monorepo 每日落地变更从 5 月约 2,500 增至 9 月 30,000 以上（Claude Code 不在该 monorepo 里）。2026 年 6–9 月，合并到 Claude Code 仓库的 PR 数翻倍以上，回滚占比下降 40% 以上；研究预览上线后，内部 PR 中出现实质性评审意见的比例从 16% 升到 54%。以上均为团队自报，文中没有对照实验，也没有给出绝对值。
+
+做法是「多层而非单一闸门」：PR 前要求可运行证据，并用新上下文的子代理审 diff；每个 PR 先过多代理 AI 评审（投票过滤误报，意见分为 Important / Nit / Pre-existing，必须修复或写理由关闭）；可阻断的安全评审；阻断性 CI；按**变更路径**而非作者身份分级的人工批准（低风险可免人工，中风险一人，高风险或指定路径两人；机器人批准不算人工；一次批准只覆盖一个 commit；智能体开的 PR 里操作者始终是必需审查者）；合并队列、特性开关、分通道发布和快速回滚。审查需要收敛：完整审查设轮次上限（三轮后重新评估方案，此后只审新 diff）；团队记录过一个 PR 隔夜循环五十多次，反复标出的代码里约 59% 在第一轮就已存在（团队自报）。评审系统的评测集来自事故 PR、forward fix 和回滚，由熟悉代码的工程师确认缺陷位置，改提示词、工具或模型后整集重打分；噪声看人如何处置评论，并用已知干净的 PR 测误报。
+
+把「是否有人读过代码」换成「这次变更可能出什么错、哪道检查最合适」。托管产品的范围与限制见 [AN41](#an41)，两者不要混用。
 
 > "We think 'did a human read the code?' is an imprecise proxy for 'what could go wrong with this change, and which check—automated or human—is the right one to catch it?'"
 
-`厂商自报、尚未独立验证`
+`团队自报、尚未独立验证、无对照实验`
 
 ### AN20 · Seeing like an agent: how we design tools in Claude Code {#an20}
 **作者**：Thariq Shihipar｜**日期**：2026-04-10｜[原文](https://claude.dev/blog/seeing-like-an-agent/)
@@ -263,3 +267,11 @@ Claude Code 按 token 计费，自动使用提示缓存与自动压缩。降成�
 随着对话增长自动管理上下文的两种策略：**工具结果清理**适合工具调用多、旧结果已不再需要的智能体工作流；**思考块清理**可以选择保留多少轮的思考以兼顾连续性。可以设置触发阈值与保留数量。它是「压缩」之外的另一种手段：不是摘要，而是有选择地删掉过期内容。
 
 `厂商文档`
+
+### AN41 · Code Review（产品文档） {#an41}
+**机构**：Anthropic（Claude Code 文档）｜**日期**：持续更新（2026-12 核对）｜[原文](https://code.claude.com/docs/en/code-review)
+
+说明托管 Code Review 的工作方式：多个智能体并行阅读 diff 与周围代码，再经校验步骤过滤误报，按严重度排序后以行内评论和 check run 发布。默认只关心会破坏生产的正确性问题。**访问范围**：在 Anthropic 基础设施上以只读方式检查代码，不推送提交，**不构建、不运行**代码。评审本身不批准、不阻断 PR（除非仓库另配了 Claude Approvals 策略）。`REVIEW.md` 从基础分支或默认分支读取，不采用本次 PR 自己的改写。提供 Quick / Standard / Deep 三档。定制方式见 [AN06](#an06)。
+
+`厂商文档`
+

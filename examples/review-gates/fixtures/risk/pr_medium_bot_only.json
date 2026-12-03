@@ -1,0 +1,8 @@
+{
+  "commit": "bbb222",
+  "author_type": "human",
+  "changed_files": ["src/app.py"],
+  "approvals": [
+    {"reviewer": "ai-reviewer", "type": "bot", "commit": "bbb222"}
+  ]
+}

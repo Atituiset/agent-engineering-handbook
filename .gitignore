@@ -4,3 +4,6 @@ docs/.vitepress/cache/
 research/
 .DS_Store
 *.log
+
+__pycache__/
+*.pyc

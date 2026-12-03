@@ -1,0 +1,8 @@
+{
+  "commands": [
+    {"argv": ["python", "-m", "unittest", "tests.test_app"], "cwd": "."}
+  ],
+  "claims": [
+    {"statement": "add(1, 2) 返回 3", "file": "src/app.py", "line": 2}
+  ]
+}

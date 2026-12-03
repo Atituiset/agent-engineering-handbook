@@ -1,0 +1,8 @@
+{
+  "commit": "ccc333",
+  "author_type": "human",
+  "changed_files": [".github/workflows/ci.yml", "src/app.py"],
+  "approvals": [
+    {"reviewer": "alice", "type": "human", "commit": "ccc333"}
+  ]
+}
