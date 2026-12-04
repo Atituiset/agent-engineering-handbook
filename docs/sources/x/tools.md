@@ -1,6 +1,6 @@
 # X 精选 · Hooks、Skills、子智能体与 MCP
 
-> 42 条精选帖子，按发帖日期（UTC）排序。每条都有原帖链接；摘要忠于原文，引文为原帖逐字摘录。**作者自述**为个人经验，厂商员工谈自家产品时请视为**厂商自报**。原则标签为关键词自动归类，见 [共识度/佐证](/compare/evidence)。
+> 44 条精选帖子，按发帖日期（UTC）排序（XT-043、XT-044 为 2026-12 补录，按编号追加在末尾）。每条都有原帖链接；摘要忠于原文，引文为原帖逐字摘录。**作者自述**为个人经验，厂商员工谈自家产品时请视为**厂商自报**。原则标签为关键词自动归类，见 [共识度/佐证](/compare/evidence)。
 
 [[toc]]
 
@@ -381,3 +381,21 @@ Amp 的 Thorsten Ball 说在 Amp 聚会上大家一致认为：精心搭建、�
 > "Elaborate pyramids of skills that are invoked deterministically by hand, by a human, seems like an anti-pattern."
 
 原则：[P12](/compare/evidence#p12) [P13](/compare/evidence#p13)
+
+### XT-043 · 动态工作流：Claude 现场写自己的 harness，用 agent / parallel / pipeline 编排子智能体 {#xt-043}
+**作者**：Thariq（@trq212，Anthropic Claude Code 团队，与 Sid Bidasaria 合著）｜**日期**：2026-06-02｜[原帖](https://x.com/trq212/status/2061907337154367865)｜♥ 11398
+
+长文（X Article），内容与 [AN23](/sources/anthropic#an23) 的博客版基本相同。介绍 Claude Code 的动态工作流：Claude 为当前任务写一个 JavaScript 文件，用几个特殊函数拉起并协调子智能体，可以决定每个智能体用的模型以及是否放进独立 worktree。文章点名单个上下文窗口里长任务的三种失败（智能体偷懒、自我偏好、目标漂移），列出六种常用模式（分类再行动、扇出再综合、对抗验证、生成再过滤、锦标赛、循环直到完成），给出迁移、调研、分诊、根因调查等用途；在分诊场景提到 quarantine：禁止读取不可信公开内容的智能体执行高权限动作。作者提醒这类工作流常常多花 token，最佳实践仍在形成。厂商员工自述，**厂商自报**，没有独立评测；文中提到的 Bun 重写案例未核对原帖。
+
+> "A useful pattern for triage workflows is quarantine. This involves barring the agents that read untrusted public content from taking high-privilege actions, which are instead done by the agents in charge of acting on the information."
+
+原则：[P10](/compare/evidence#p10) [P11](/compare/evidence#p11)（手工标注，未计入共识度统计）
+
+### XT-044 · 从零设计多智能体编排工具：MCP 与 CLI+Skill、信箱、发件箱、Task/Dispatch ID、上下文交接（Erwin 原文，Edison 中译） {#xt-044}
+**作者**：Edison（@edison_aware，译者；原文作者 @ErwinWu000）｜**日期**：2026-12-02｜[原帖](https://x.com/edison_aware/status/2128014506366550262)｜♥ 700
+
+长文（X Article）的中译。把多智能体编排工具拆成四层：能力注入（MCP 换更严格的调用遵从度，CLI + Skill 换流水线自由度和更低的上下文开销）、通信（RPC 执行树对比信箱）、状态与容错（事务性发件箱管派发前，Task / Dispatch 两级 ID 管过期 worker 的回报）、上下文交接（AppThread / ProviderThread 两层会话表，切回时只补缺的轮次）。文中对 T3 Code、Orca 等产品实现的描述是作者转述；全文没有评测数据，属**作者观点**。本条依据译文，没有核对 Erwin 的原文。
+
+> "Outbox 自己的重试机制就可能造出重复派发，用 Dispatch ID 做隔离天然就是第二道防线。"
+
+原则：[P10](/compare/evidence#p10) [P11](/compare/evidence#p11)（手工标注，未计入共识度统计）

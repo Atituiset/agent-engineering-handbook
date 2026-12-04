@@ -1,0 +1,8 @@
+[
+  {"id": "ISSUE-101", "title": "App crash on startup", "body": "Stack trace attached, crashes after the splash screen."},
+  {"id": "ISSUE-102", "title": "app crash on  startup", "body": "Same thing on my machine."},
+  {"id": "ISSUE-103", "title": "Add dark mode", "body": "Would be nice to have."},
+  {"id": "ISSUE-104", "title": "How do I configure the proxy?", "body": "Docs do not say."},
+  {"id": "ISSUE-105", "title": "Buy now, huge discount", "body": "Limited offer."},
+  {"id": "ISSUE-106", "title": "Timeout when saving", "body": "Gets an error after thirty seconds."}
+]

@@ -11,6 +11,7 @@
 - `docs/compare/` 对比与取舍：传统工程 vs Agent 时代总表、决策指南、共识度/佐证。
 - `examples/evals/`：第 16 章「智能体评测」的可运行示例（多次试验的评测 harness、隔离评分、回归门禁、LLM 裁判校准、配对漏洞评测，以及 promptfoo 与 Inspect 版本），全部使用模拟智能体，不需要 API key；CI 见 `.github/workflows/agent-evals.yml`。
 - `examples/review-gates/`：第 05 / 06 / 12 / 16 章的分层评审门禁示例（完成证据、审查轮次上限、按路径风险批准、事故回归评测集），全部使用本地夹具，不需要 API key；CI 见 `.github/workflows/review-gates.yml`。
+- `examples/orchestration/`：第 07 章 §10 与第 14 章 §8 的动态工作流与多智能体编排示例（agent / parallel / pipeline 与 quarantine 隔离，文件信箱 + 事务性发件箱 + Task / Dispatch ID + 交接记录），全部使用桩智能体和本地夹具，不需要 API key；CI 见 `.github/workflows/orchestration.yml`。
 - 分支 `starter/python`、`starter/typescript`、`starter/cpp`、`starter/java`、`starter/rust`、`starter/c`、`starter/go`：第 15 章「落地起步套件」的七个示例项目。它们是 orphan 分支，与 `main` 没有共同历史，可以直接 `git clone --branch starter/<语言> --single-branch` 当模板用；文档站只从 `main` 构建。
 
 ## 本地运行
