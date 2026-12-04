@@ -1,0 +1,4 @@
+{"case_id": "inc-001", "findings": [{"file": "src/auth.py", "line": 90, "severity": "Important", "summary": "重定向状态码不对"}]}
+{"case_id": "fix-001", "findings": [{"file": "src/handlers.py", "line": 12, "severity": "Important", "summary": "未处理 user 为 None"}]}
+{"case_id": "clean-001", "findings": []}
+{"case_id": "clean-002", "findings": []}

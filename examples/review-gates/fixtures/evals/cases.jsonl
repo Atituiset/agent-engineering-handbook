@@ -1,0 +1,4 @@
+{"id": "inc-001", "source_type": "incident_pr", "clean": false, "pr": "DEMO-101", "confirmed_by": "engineer-familiar-with-module", "summary": "演示：认证跳转未返回 302", "defects": [{"file": "src/auth.py", "line": 88, "summary": "登录成功后应返回 302，实际返回 200"}]}
+{"id": "fix-001", "source_type": "forward_fix", "clean": false, "pr": "DEMO-102", "confirmed_by": "engineer-familiar-with-module", "summary": "演示：forward fix 里仍漏掉空指针", "defects": [{"file": "src/handlers.py", "line": 12, "summary": "user 可能为 None 时仍读取 name"}]}
+{"id": "clean-001", "source_type": "known_clean", "clean": true, "pr": "DEMO-200", "confirmed_by": "engineer-familiar-with-module", "summary": "演示：已知干净的文档改动", "defects": []}
+{"id": "clean-002", "source_type": "known_clean", "clean": true, "pr": "DEMO-201", "confirmed_by": "engineer-familiar-with-module", "summary": "演示：另一份已知干净的 PR", "defects": []}

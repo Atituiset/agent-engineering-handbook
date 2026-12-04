@@ -129,3 +129,12 @@ Sentry 创始人 David Cramer 认为，与其追逐各种 skill，更能加速�
 > "the most useful thing you can do to accelerate your company is to make LLM generated artifacts easier to understand"
 
 原则：[P08](/compare/evidence#p08) [P13](/compare/evidence#p13)
+
+### XR-015 · Loops and Graphs：循环把一个单元做对，图决定有哪些单元 {#xr-015}
+**作者**：Hanako（@hanakoxbt）｜**日期**：2026-08-23｜[原帖](https://x.com/hanakoxbt/status/2091515787366306154)
+
+作者把智能体编排拆成两层。循环在一个节点里：生产、检查、纠正、重复直到变绿；没有能失败的检查就只是调度器。检查必须先写，并且写成程序能判定的条件（测试退出码为 0、主张带行号、diff 只改计划内文件）；「看起来不错」「模型很有把握」「没有报错」都不算检查。用另一个模型再审一遍，只是两个偏乐观的评审者互相同意。图在节点之间：节点是有界工作单元，边必须是真实的数据依赖；如果下一步并不读取上一步的输出，就不该空等。节点分为拆分器、工人、代码节点和门控；合并、排序、去重这类有唯一正确答案的步骤不应当交给模型。工人要有独立上下文，以免意见坍缩。回流分短纠正边（只退回出错单元，携带 UNIT / VERDICT / REASON / EVIDENCE / SCOPE，最多三次）和长学习边（把从已接受结果抽出的约束送回拆分器）。门控应按爆炸半径和可逆性开放，而不是按模型置信度；人放在后果最大、最难撤回的一步。本文是作者观点，没有评测数据。
+
+> "Without something that can fail the work while you are out of the room, you do not have a loop. You have a scheduler."
+
+原则：[P06](/compare/evidence#p06) [P07](/compare/evidence#p07) [P12](/compare/evidence#p12) [P19](/compare/evidence#p19)

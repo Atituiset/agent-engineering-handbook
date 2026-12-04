@@ -97,7 +97,7 @@
 - **大厂的共同点是「先过滤、再发言」，并按采纳来度量。** Uber uReview 把评审拆成生成→过滤→校验→去重，用精确率-召回率看板分阶段上线（[QB06](/sources/quality/bigtech#qb06)）；Google 只展示高置信的修改建议，以「被应用」比例来评估（[QB10](/sources/quality/bigtech#qb10)）；字节 BitsAI-CR 用 Outdated Rate 衡量评论是否真正被采纳（[QC09](/sources/quality/chinese#qc09)）；Cursor 用「解决率」代替表情反馈（[QT21](/sources/quality/tools#qt21)）；腾讯报告了好评率与采纳率（[QC06](/sources/quality/chinese#qc06)）。以上数字均为团队或厂商自报。
 - **控噪声。** Codex 在 GitHub 上只标 P0/P1 问题（[QT10](/sources/quality/tools#qt10)）；OpenAI 建议把格式和 lint 留给 CI，评审规则只写需要判断的东西（[QT11](/sources/quality/tools#qt11)）；Atlassian 发现给 AI 评审者喂相似 PR 的评审对话有效，堆更多跨仓库代码反而会降低质量（[QB16](/sources/quality/bigtech#qb16)）。
 - **把评审意见沉淀为规则**：发现智能体的坏习惯就写进规范，由评审技能强制（[QX07](/sources/quality/x#qx07)）；Bugbot 从合并结果中学规则（[QT22](/sources/quality/tools#qt22)）。
-- **定位**：微软明确把 AI 评审者定位为减轻同伴负担，而非替代（[QB12](/sources/quality/bigtech#qb12)）；Addy Osmani 认为评审的重心是风险、意图与问责（[QP07](/sources/quality/practitioners#qp07)）。
+- **定位**：微软明确把 AI 评审者定位为减轻同伴负担，而非替代（[QB12](/sources/quality/bigtech#qb12)）；Addy Osmani 认为评审的重心是风险、意图与问责（[QP07](/sources/quality/practitioners#qp07)）。Claude Code 团队把内部评审做成可阻断的多层检查，但官方托管产品默认只读 diff、不运行代码，评审本身也不批准 PR（[AN19](/sources/anthropic#an19)、[AN41](/sources/anthropic#an41)）；两者不要混用。审查轮次上限和事故评测集见 [第 06 章](./06-review-collaboration#review-cycles) 与 [第 16 章 §8.1](./16-agent-evals#review-evals)。
 - **异议**：HN 高赞评论认为 AI 评审能抓到关键 bug，但信噪比差，不想对每个 PR 默认开启（[QH01](/sources/quality/hn#qh01)）；有人认为非确定性的 AI 评审与 CI 的目的相冲突，更适合放在本地 pre-push（[QH14](/sources/quality/hn#qh14)）；还有人根本质疑「靠严格质检兜底高失败率流程」的思路（[QH09](/sources/quality/hn#qh09)）。我们的取舍是：**AI 评审在 CI 里以建议性（非阻塞）方式运行**，阻塞性门禁只留给确定性检查。
 
 ### Q07 · 异构 / 对抗评审：作者≠评审者 {#q07}
@@ -301,6 +301,17 @@ jobs:
 - 受保护分支或规则集：要求 PR、要求示例 A 和示例 B 通过、要求 Code Owners 评审、禁止绕过、启用合并队列。
 - 「Require approval for all outside collaborators」：外部贡献者的工作流需要审批后才运行（[QT06](/sources/quality/tools#qt06)、[QT15](/sources/quality/tools#qt15)）。
 - 智能体使用的机器人账号不在可批准者之列；发起任务的人不能批准该 PR（[QT15](/sources/quality/tools#qt15)、[QH04](/sources/quality/hn#qh04)）。
+- 打开 dismiss stale reviews：新提交之后旧批准作废。一次批准只覆盖一个 commit（[AN19](/sources/anthropic#an19)）。
+
+### 示例 E：按路径风险分级的批准规则 {#example-e}
+
+人机协作层面的分级表见 [第 06 章 §3](./06-review-collaboration#risk-paths)。这里只放可复制的配置入口：
+
+- [`examples/review-gates/templates/CODEOWNERS`](https://github.com/Atituiset/agent-engineering-handbook/blob/main/examples/review-gates/templates/CODEOWNERS)：谁必须看高风险路径。
+- [`examples/review-gates/templates/risk-rules.json`](https://github.com/Atituiset/agent-engineering-handbook/blob/main/examples/review-gates/templates/risk-rules.json)：低档 0 人、中档 1 人、高档 2 人；机器人批准不计；智能体 PR 要求操作者批准。
+- [`examples/review-gates/risk_approve.py`](https://github.com/Atituiset/agent-engineering-handbook/blob/main/examples/review-gates/risk_approve.py)：对一份 PR 描述做本地检查。2026-12-04 实测：文档改动无需人工；常规代码只有机器人批准会被拒绝；改 CI 工作流需要两人。
+
+要把同样的约束接到 GitHub，需要规则集 + CODEOWNERS + dismiss stale approvals；示例脚本不能替代托管平台上的强制设置。
 
 ## 5. 落地清单 {#checklist}
 

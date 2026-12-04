@@ -1,0 +1,56 @@
+# 第 05 / 06 / 12 / 16 章「分层评审门禁」的可运行示例。
+# 全部使用本地夹具，不需要任何模型 API key。
+name: review-gates
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'examples/review-gates/**'
+      - '.github/workflows/review-gates.yml'
+  pull_request:
+    paths:
+      - 'examples/review-gates/**'
+      - '.github/workflows/review-gates.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: examples/review-gates
+
+jobs:
+  self-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Self-tests (evidence, cycles, risk, review evals)
+        run: python -m unittest discover -s tests -v
+      - name: Evidence gate (pass fixture)
+        run: |
+          python evidence_gate.py \
+            --repo fixtures/evidence/pass \
+            --plan fixtures/evidence/pass/plan.json \
+            --evidence fixtures/evidence/pass/evidence.json \
+            --changed-files fixtures/evidence/pass/changed.txt
+      - name: Evidence gate (soft evidence must fail)
+        run: |
+          if python evidence_gate.py \
+            --repo fixtures/evidence/fail_soft \
+            --plan fixtures/evidence/fail_soft/plan.json \
+            --evidence fixtures/evidence/fail_soft/evidence.json \
+            --changed-files fixtures/evidence/fail_soft/changed.txt; then
+            echo "soft evidence should fail" >&2
+            exit 1
+          fi
+      - name: Review cycle cap, risk rules, and demo eval scoring
+        run: |
+          python review_cycle.py --config templates/review-cycle.json --state fixtures/cycle/state_round3.json
+          python risk_approve.py --rules templates/risk-rules.json --pr fixtures/risk/pr_high_two_humans.json
+          python score_review.py --cases fixtures/evals/cases.jsonl --findings fixtures/evals/findings_good.jsonl

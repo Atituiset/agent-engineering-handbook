@@ -1,0 +1,5 @@
+{
+  "max_full_rounds": 3,
+  "after_limit": "reevaluate_approach",
+  "subsequent_scope": "new_diff_only"
+}

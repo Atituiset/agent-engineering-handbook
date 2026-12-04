@@ -1,0 +1,34 @@
+{
+  "$comment": "事故回归评测集的一条案例。缺陷位置必须由熟悉代码的人确认。本 schema 只描述字段，不包含真实事故。",
+  "type": "object",
+  "required": ["id", "source_type", "clean", "defects"],
+  "properties": {
+    "id": { "type": "string" },
+    "source_type": {
+      "type": "string",
+      "enum": ["incident_pr", "forward_fix", "revert", "known_clean"]
+    },
+    "clean": {
+      "type": "boolean",
+      "description": "true 表示已知干净的 PR，用来测误报"
+    },
+    "pr": { "type": "string", "description": "可选，PR 编号或链接" },
+    "confirmed_by": {
+      "type": "string",
+      "description": "确认缺陷位置的工程师（熟悉这段代码的人）"
+    },
+    "summary": { "type": "string" },
+    "defects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["file", "line", "summary"],
+        "properties": {
+          "file": { "type": "string" },
+          "line": { "type": "integer", "minimum": 1 },
+          "summary": { "type": "string" }
+        }
+      }
+    }
+  }
+}

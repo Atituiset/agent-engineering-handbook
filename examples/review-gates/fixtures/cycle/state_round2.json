@@ -1,0 +1,8 @@
+{
+  "current_diff_hash": "diff-c",
+  "previous_diff_hash": "diff-b",
+  "rounds": [
+    {"id": 1, "diff_hash": "diff-a", "scope": "full"},
+    {"id": 2, "diff_hash": "diff-b", "scope": "full"}
+  ]
+}

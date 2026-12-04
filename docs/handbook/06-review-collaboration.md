@@ -6,7 +6,8 @@
 
 - **瓶颈已经从「写」转移到「审」。** 不改评审方式，AI 的提效红利会被下游吃掉。
 - **「有没有人读过代码」是不精确的代理指标**；真正的问题是「这次变更可能出什么错，哪道检查最适合抓住它」。
-- **按风险分级评审**：高风险、难回滚的留给人；中风险自动检查 + 抽样；低风险自动化。
+- **按风险分级评审**：高风险、难回滚的留给人；中风险自动检查 + 一名人工；低风险自动化。分级看路径，不看作者；机器人批准不能代替人工。
+- **审查必须收敛**：完整审查设轮次上限，超过后重新评估方案，此后只审新 diff。
 - **作者先自证**：不要把未经自己审查的 AI 代码甩给同事。
 - **每段合并代码都必须有一个人负责**，且这个人理解它。
 - **警惕认知债**：代码增长快于团队理解，长期会削弱你驾驭智能体的能力。
@@ -28,6 +29,36 @@ Claude Code 团队的做法是**多层而非单一闸门**（[AN19](/sources/ant
 
 > "We think 'did a human read the code?' is an imprecise proxy for 'what could go wrong with this change, and which check—automated or human—is the right one to catch it?'"
 
+2026-10-15 的官方博文（[AN19](/sources/anthropic#an19)）和 2026-10-26 Addy Osmani 改写的 [X 长文](https://x.com/addyosmani/status/2114604912520921136)把这六层写得更具体。落地时注意三条界限：
+
+1. **托管产品和团队内部流程不是一回事。** 官方产品文档写明：托管 Code Review 默认只读 diff 与周围代码，不构建、不运行代码；评审本身不批准、不阻断 PR；`REVIEW.md` 从基础分支或默认分支读取，绝不采用本次 PR 自己的改写（[AN41](/sources/anthropic#an41)）。PR 前的可运行证据、可阻断的 CI 和批准规则，要另外部署。
+2. **团队自报的结果没有对照实验。** 文中称 Claude 写了 Claude Code 约 90% 的代码；2026 年 6–9 月，合并到 Claude Code 仓库的 PR 数翻倍以上，回滚占比下降 40% 以上；研究预览上线后，内部 PR 中出现实质性评审意见的比例从 16% 升到 54%。这些都是团队自报，没有对照实验，也没有给出绝对值，不能当成「换一套流程就会得到同样涨幅」的证据。
+3. **每层只拦一类故障。** 目标不是「有没有人逐行读过」，而是「哪层检查最适合拦住这类问题」。
+
+可复制的模板和脚本在 [`examples/review-gates/`](https://github.com/Atituiset/agent-engineering-handbook/tree/main/examples/review-gates)：`REVIEW.md` 模板、完成证据门禁、审查轮次上限、按路径风险分级的批准规则，以及事故回归评测集的字段和打分脚本。2026-12-04 在 Debian、Python 3.13.5 上跑通 18 项自测。
+
+### 六层的可操作细则 {#six-layers}
+
+1. **PR 前验证。** 要求智能体交出可运行证据（测试、构建、截图对比），而不是只说「做完了」；再用**没有写代码历史的新上下文**子代理审 diff（[AN19](/sources/anthropic#an19)、[AN01](/sources/anthropic#an01)）。证据门禁脚本见 [第 05 章 §9](./05-verification#evidence-gate)。
+2. **每个 PR 的多代理 AI 审查。** 多个智能体并行找问题，另一次投票过滤误报；意见按 `Important` / `Nit` / `Pre-existing` 分级；`Important` 必须修，或关闭线程并写明理由。托管产品提供 Quick / Standard / Deep 三档，在「漏掉一个缺陷的代价」更高的仓库用 Deep（[AN41](/sources/anthropic#an41)）。
+3. **可阻断合并的安全审查。** 未关闭的安全发现会挡住合并；误报同样要写理由关闭。
+4. **阻断性 CI。** lint、类型检查、测试、构建在独立 runner 上跑，智能体改不了、也批不准。PR 模板应包含「如何测试」「风险」「如何回滚」。流水线示例见 [第 12 章](./12-quality-cicd#examples)。
+5. **按风险分级的人工批准。** 分级看的是这次变更碰到了哪些路径，而不是谁提交的。低风险可在自动检查通过后免人工；中风险至少一人；高风险或指定路径（权限、计费、CI 工作流、发布、安装器）两人。机器人批准不能代替人工；一次批准只覆盖一个 commit，新的不可信提交要作废旧批准；智能体开的 PR 里，操作者始终算必需审查者之一（[AN19](/sources/anthropic#an19)）。规则示例与检查脚本见 [§3](#risk-paths)。
+6. **合并队列、特性开关、分通道发布和快速回滚。** 合并队列保证检查跑在「已纳入本次变更的 main」上；先对内开放，再从 latest 到 stable。漏过的问题要能在几分钟内关掉开关或回滚。事故复盘时问「本该由哪一层拦住」。
+
+### 审查必须收敛 {#review-cycles}
+
+作者智能体和评审智能体可能一夜之间来回几十轮。Claude Code 团队记录过一个 CLI PR 隔夜循环了五十多次，最后是人停下的；用 git blame 看评审系统反复标出的代码，约 59% 在第一轮就已经存在——后面几轮很少找到新缺陷，只是多翻出一些旧问题（[AN19](/sources/anthropic#an19)，团队自报）。噪声对智能体作者尤其贵：人可以几秒忽略一条 nit，智能体往往会再提交一次，从而触发新一轮审查。
+
+可操作的上限：
+
+- 完整审查最多三轮；超过后要求作者重新评估方案，而不是继续打补丁。
+- 此后只审相对上一轮的**新 diff**。
+- 指出缺陷类别，让作者一次改完同一类问题，而不是只改被点名的那一行。
+- 不要重复报告已经指出过的问题。
+
+配置示例与判定脚本：[`review-cycle.json`](https://github.com/Atituiset/agent-engineering-handbook/blob/main/examples/review-gates/templates/review-cycle.json) 和 [`review_cycle.py`](https://github.com/Atituiset/agent-engineering-handbook/blob/main/examples/review-gates/review_cycle.py)。实测：已完成 2 轮时动作为 `continue`、范围为 `full`；已完成 3 轮时动作为 `reevaluate_approach`、范围为 `new_diff_only`。
+
 OpenAI 走得更远：人可以评审 PR 但不是必须的，几乎所有评审都已转为智能体之间进行（[OA01](/sources/openai#oa01)，厂商自报）。**注意**：这是在拥有非常严格的机械化架构约束（第 04 章）前提下的选择，不能脱离前提照搬。
 
 ## 3. 风险分级
@@ -45,10 +76,21 @@ Böckeler 给出了三个评估维度（[TW16](/sources/thoughtworks#tw16)、[CN
 | 等级 | 典型变更 | 评审方式 |
 | --- | --- | --- |
 | 低 | 文档、测试补充、内部工具、样式 | 自动检查通过即可合并 |
-| 中 | 常规业务功能、有测试覆盖的重构 | 自动检查 + AI 评审 + 抽样人工评审 |
-| 高 | 认证授权、支付、数据迁移、公共 API、架构边界、安全敏感代码 | 前置方案评审 + 人工逐行评审 + 可回滚发布 |
+| 中 | 常规业务功能、有测试覆盖的重构 | 自动检查 + AI 评审 + 一名人工批准 |
+| 高 | 认证授权、支付、数据迁移、公共 API、架构边界、安全敏感代码、CI 与发布工作流 | 前置方案评审 + 两名人工批准 + 可回滚发布 |
 
 GitHub 的建议与此一致：复杂、跨仓库、需要深厚领域知识或涉及生产关键/安全敏感逻辑的任务更适合人自己做（[BT14](/sources/bigtech#bt14)）。
+
+### 按路径落地的批准规则 {#risk-paths}
+
+把上表写成仓库规则时，建议同时用 [CODEOWNERS](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners)（谁必须看）和一份风险规则（需要几名**人工**、机器人算不算）。示例见 [`templates/CODEOWNERS`](https://github.com/Atituiset/agent-engineering-handbook/blob/main/examples/review-gates/templates/CODEOWNERS) 与 [`risk-rules.json`](https://github.com/Atituiset/agent-engineering-handbook/blob/main/examples/review-gates/templates/risk-rules.json)。检查脚本 [`risk_approve.py`](https://github.com/Atituiset/agent-engineering-handbook/blob/main/examples/review-gates/risk_approve.py) 会：
+
+- 按变更文件取最高风险档，而不是按作者身份放宽或收紧；
+- 忽略机器人批准；
+- 忽略覆盖其他 commit 的旧批准；
+- 在 `author_type` 为智能体时，要求 `operator` 出现在有效人工批准名单里。
+
+2026-12-04 实测：`docs/**` 无需人工即可通过；`src/app.py` 只有机器人批准时失败；同时改 `.github/workflows/ci.yml` 需要两名人工。要把「新提交作废旧批准」接到 GitHub，还需在分支保护或规则集里打开 dismiss stale approvals，单靠示例脚本不够。
 
 ## 4. 作者的责任
 
@@ -71,7 +113,7 @@ Greg Brockman 给 OpenAI 团队的要求：**确保每段合并的代码都有�
 
 > AI 评审的度量（采纳率、精确率）与 CI 门禁做法见 [第 12 章 Q06](./12-quality-cicd#q06)。
 
-- **用仓库内文件定制**：REVIEW.md / CLAUDE.md 调整评审重点、减少吹毛求疵、忽略生成文件（[AN06](/sources/anthropic#an06)）。
+- **用仓库内文件定制**：REVIEW.md / CLAUDE.md 调整评审重点、减少吹毛求疵、忽略生成文件（[AN06](/sources/anthropic#an06)）。一份可复制的 [`REVIEW.md` 模板](https://github.com/Atituiset/agent-engineering-handbook/blob/main/examples/review-gates/templates/REVIEW.md)写清了：什么算失败、禁止空泛的风格意见、忽略路径、每条意见必须带文件和行号、顶层摘要要给出条数或明确写「无问题」。
 - **规则从基础分支读取**，变更不能修改评判它的规则（[AN18](/sources/anthropic#an18)）。
 - **多智能体投票降低误报**（[AN19](/sources/anthropic#an19)）。
 - **按计划与准则检查**：Google Conductor 的 verify 步骤检查代码是否符合计划与准则（[BT04](/sources/bigtech#bt04)）。

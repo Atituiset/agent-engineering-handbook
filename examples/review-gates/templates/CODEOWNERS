@@ -1,0 +1,19 @@
+# 示例：高风险路径必须有对应负责人评审。
+# 本文件只指定「谁来看」；需要几名人工、机器人算不算，由 risk-rules.json 与
+# risk_approve.py（以及分支保护规则）一起强制。
+# 语法按 GitHub CODEOWNERS：最后一条匹配生效。
+
+# 默认
+*                       @team-leads
+
+# 文档与示例：低风险，仍可指定文档负责人（是否免人工见 risk-rules.json）
+docs/**                 @docs-team
+examples/**             @docs-team
+*.md                    @docs-team
+
+# 高风险：权限、密钥、计费、CI、发布
+.github/workflows/**    @platform-team
+.github/CODEOWNERS      @platform-team
+**/auth/**              @security-team
+**/billing/**           @payments-team
+**/secrets/**           @security-team

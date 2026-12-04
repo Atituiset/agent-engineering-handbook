@@ -324,6 +324,23 @@ CodeReviewBench 用「开发者有没有按评审意见改代码」作为信号�
 - 召回率用历史上真实出过的线上缺陷来抽查，不追求覆盖率数字。
 - 评审意见的质量用校准过的裁判打分（§2），裁判不要和评审机器人用同一个模型（[EV04](/sources/evals#ev04)）。
 
+#### 事故回归评测集 {#review-evals}
+
+Claude Code 团队把评审系统的回归集建立在事故 PR、forward fix 和回滚上，由熟悉代码的工程师确认缺陷位置；改提示词、工具或模型之后对整集重新打分。噪声则看人如何处置每条评论（修好了、驳回、说明是有意行为、或认为无关），并用已知干净的 PR 测量「会不会报出导致有害改动的问题」（[AN19](/sources/anthropic#an19)）。这是团队做法的描述，文中没有公布这套评测集的分数。
+
+一条案例至少包含这些字段（schema 见 [`incident-case.schema.json`](https://github.com/Atituiset/agent-engineering-handbook/blob/main/examples/review-gates/templates/incident-case.schema.json)）：
+
+| 字段 | 含义 |
+| --- | --- |
+| `id` | 案例编号 |
+| `source_type` | `incident_pr` / `forward_fix` / `revert` / `known_clean` |
+| `clean` | 是否为已知干净的 PR（用来测误报） |
+| `pr` | 可选，PR 编号或链接 |
+| `confirmed_by` | 确认缺陷位置的人（必须熟悉这段代码） |
+| `defects[].file` / `line` / `summary` | 已确认的缺陷位置；干净案例为空数组 |
+
+打分脚本 [`score_review.py`](https://github.com/Atituiset/agent-engineering-handbook/blob/main/examples/review-gates/score_review.py) 用「文件相同、行号在 ±3 窗口内」判断是否命中，并分别报告召回和干净案例上的误报率。2026-12-04 在演示夹具上实测：一组「找得到缺陷、干净案例保持安静」的 findings 得到 `recall=1.0`、`false_positive_rate=0.0`；漏掉一个缺陷并在干净案例上误报一条，得到 `recall=0.5`、`false_positive_rate=0.5`。夹具是演示数据，这些数字只说明脚本算法，不是任何真实评审系统的成绩。
+
 ### 8.2 漏洞检测：配对、笨基线、截止日期
 
 Right Verdict, Right Reason? 这篇论文给出了一套更严格的做法（[EV12](/sources/evals#ev12)，作者自报）：
@@ -373,5 +390,5 @@ Right Verdict, Right Reason? 这篇论文给出了一套更严格的做法（[EV
 - 评分器先行：隐藏测试放在智能体碰不到的地方，受保护文件做哈希，过程记录扫禁用工具。
 - LLM 裁判按分类器来测：kappa、失败召回率、对比笨基线；钉版本，换版本先跑校准集；两两比较要换位。
 - 读基准分数先问版本、试验次数、置信区间、资源与脚手架；3 个百分点以内的差距先存疑。
-- 代码评审先看精确率和负样本误报；漏洞检测要配对评、对比笨基线、按截止日期切分。
+- 代码评审先看精确率和负样本误报；用事故 PR 做回归集，改提示词或模型后整集重打分；漏洞检测要配对评、对比笨基线、按截止日期切分。
 - 想马上动手：复制 [`examples/evals/`](https://github.com/Atituiset/agent-engineering-handbook/tree/main/examples/evals)，把任务换成你团队的 20 个真实失败，把 `--agent` 换成你的智能体，再按 [第 11 章 §13](./11-checklists#eval-checklist) 的清单逐项检查。
