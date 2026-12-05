@@ -29,7 +29,7 @@ Claude Code 团队的做法是**多层而非单一闸门**（[AN19](/sources/ant
 
 > "We think 'did a human read the code?' is an imprecise proxy for 'what could go wrong with this change, and which check—automated or human—is the right one to catch it?'"
 
-2026-10-15 的官方博文（[AN19](/sources/anthropic#an19)）和 2026-10-26 Addy Osmani 改写的 [X 长文](https://x.com/addyosmani/status/2114604912520921136)把这六层写得更具体。落地时注意三条界限：
+2026-10-15 的官方博文（[AN19](/sources/anthropic#an19)）和 2026-10-26 Addy Osmani 改写的 [X 长文](https://x.com/addyosmani/status/2114604912520921136)把这六层写得更具体。对这篇改写的逐段阅读笔记见 [Addy Osmani：Claude Code 团队如何做代码评审](/notes/2026-12-05-addy-osmani-claude-code-review)。落地时注意三条界限：
 
 1. **托管产品和团队内部流程不是一回事。** 官方产品文档写明：托管 Code Review 默认只读 diff 与周围代码，不构建、不运行代码；评审本身不批准、不阻断 PR；`REVIEW.md` 从基础分支或默认分支读取，绝不采用本次 PR 自己的改写（[AN41](/sources/anthropic#an41)）。PR 前的可运行证据、可阻断的 CI 和批准规则，要另外部署。
 2. **团队自报的结果没有对照实验。** 文中称 Claude 写了 Claude Code 约 90% 的代码；2026 年 6–9 月，合并到 Claude Code 仓库的 PR 数翻倍以上，回滚占比下降 40% 以上；研究预览上线后，内部 PR 中出现实质性评审意见的比例从 16% 升到 54%。这些都是团队自报，没有对照实验，也没有给出绝对值，不能当成「换一套流程就会得到同样涨幅」的证据。
