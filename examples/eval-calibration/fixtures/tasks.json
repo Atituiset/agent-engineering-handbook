@@ -1,0 +1,48 @@
+{
+  "attempts_per_question": 8,
+  "expected_rank": ["strong", "mid", "weak"],
+  "tasks": [
+    {
+      "id": "q1",
+      "selected_because_base_struggled": true,
+      "attempts": {
+        "strong": ["correct", "correct", "correct", "correct", "correct", "correct", "correct", "correct"],
+        "mid": ["correct", "correct", "correct", "correct", "correct", "correct", "short", "short"],
+        "weak": ["correct", "correct", "short", "short", "confident_wrong", "confident_wrong", "confident_wrong", "confident_wrong"]
+      }
+    },
+    {
+      "id": "q2",
+      "selected_because_base_struggled": true,
+      "attempts": {
+        "strong": ["correct", "correct", "correct", "correct", "correct", "correct", "correct", "short"],
+        "mid": ["correct", "correct", "correct", "correct", "correct", "short", "short", "confident_wrong"],
+        "weak": ["short", "short", "short", "short", "short", "short", "short", "short"]
+      }
+    },
+    {
+      "id": "q3",
+      "selected_because_base_struggled": false,
+      "attempts": {
+        "strong": ["correct", "correct", "correct", "correct", "correct", "correct", "correct", "correct"],
+        "mid": ["correct", "correct", "correct", "correct", "correct", "correct", "short", "confident_wrong"],
+        "weak": ["correct", "short", "short", "short", "confident_wrong", "confident_wrong", "confident_wrong", "confident_wrong"]
+      }
+    },
+    {
+      "id": "q4",
+      "selected_because_base_struggled": true,
+      "attempts": {
+        "strong": ["correct", "correct", "correct", "correct", "correct", "correct", "short", "short"],
+        "mid": ["correct", "correct", "correct", "correct", "short", "short", "short", "short"],
+        "weak": ["confident_wrong", "confident_wrong", "confident_wrong", "confident_wrong", "confident_wrong", "confident_wrong", "confident_wrong", "confident_wrong"]
+      }
+    }
+  ],
+  "double_grade_run": [
+    {"id": "a", "label": "correct"},
+    {"id": "b", "label": "short"},
+    {"id": "c", "label": "confident_wrong"},
+    {"id": "d", "label": "correct"}
+  ]
+}

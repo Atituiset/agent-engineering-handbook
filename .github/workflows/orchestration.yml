@@ -1,0 +1,48 @@
+# 第 07 / 14 章「动态工作流与多智能体编排」的可运行示例。
+# 全部使用桩智能体和本地夹具，不需要任何模型 API key。
+name: orchestration
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'examples/orchestration/**'
+      - '.github/workflows/orchestration.yml'
+  pull_request:
+    paths:
+      - 'examples/orchestration/**'
+      - '.github/workflows/orchestration.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: examples/orchestration
+
+jobs:
+  self-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Self-tests (workflow primitives, quarantine, mailbox, outbox, handoff)
+        run: python -m unittest discover -s tests -v
+      - name: Triage workflow (normal fixture)
+        run: python triage_demo.py --issues fixtures/triage/issues.json
+      - name: Triage workflow (injection must be escalated, not acted on)
+        run: |
+          python triage_demo.py --issues fixtures/triage/issues_injection.json | tee out.json
+          python - <<'PY'
+          import json
+          r = json.load(open("out.json"))
+          assert {e["id"] for e in r["escalated"]} == {"ISSUE-202", "ISSUE-203"}, r["escalated"]
+          assert all(a["id"] not in {"ISSUE-202", "ISSUE-203"} for a in r["actions"]), r["actions"]
+          PY
+          rm out.json
+      - name: Mailbox / outbox / handoff demo
+        run: python demo_mailbox.py

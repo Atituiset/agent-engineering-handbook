@@ -1,0 +1,36 @@
+# 第 16 章 §9「从线上轨迹到可训练的评测集」的可运行示例。
+# 全部使用本地夹具，不调用任何模型，不需要 API key。
+name: eval-calibration
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'examples/eval-calibration/**'
+      - '.github/workflows/eval-calibration.yml'
+  pull_request:
+    paths:
+      - 'examples/eval-calibration/**'
+      - '.github/workflows/eval-calibration.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: examples/eval-calibration
+
+jobs:
+  self-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Self-tests (score, double-grade, ranking, headroom)
+        run: python -m unittest discover -s tests -v
+      - name: Calibration report (gates must pass)
+        run: python report.py

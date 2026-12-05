@@ -1,0 +1,10 @@
+{
+  "task_id": "T-0002",
+  "dispatch_id": "T-0002.d1",
+  "from_agent": "worker-a",
+  "to_agent": "worker-b",
+  "summary": "配置解析已迁移，错误信息还没改",
+  "done": ["迁移 loader.py", "旧测试全部通过"],
+  "open_questions": ["错误信息要不要保持向后兼容"],
+  "artifacts": ["src/loader.py", "notes/migration.md"]
+}

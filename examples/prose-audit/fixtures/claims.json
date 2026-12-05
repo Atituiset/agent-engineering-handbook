@@ -1,0 +1,12 @@
+{
+  "AGENTS.md": [
+    {"id": "c1", "class": "restates_code"},
+    {"id": "c2", "class": "irreducible_judgment"}
+  ],
+  "skills/review/SKILL.md": [
+    {"id": "c3", "class": "mechanically_enforceable"}
+  ],
+  ".cursor/rules/style.md": [
+    {"id": "c4", "class": "restates_code"}
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "margin": 2,
+  "order": ["A", "B", "C"],
+  "conditions": {
+    "A": {"label": "full instructions and skills", "scores": [10, 11, 12]},
+    "B": {"label": "domain only", "scores": [10, 11, 11]},
+    "C": {"label": "minimal root only", "scores": [9, 10, 10]}
+  }
+}

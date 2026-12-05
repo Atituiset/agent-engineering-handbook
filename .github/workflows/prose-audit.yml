@@ -1,0 +1,38 @@
+# 第 02 章 §8「审计写给智能体的散文」的可运行示例。
+# 只做盘点和事先登记的删减规则，不调用任何模型，不需要 API key。
+name: prose-audit
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'examples/prose-audit/**'
+      - '.github/workflows/prose-audit.yml'
+  pull_request:
+    paths:
+      - 'examples/prose-audit/**'
+      - '.github/workflows/prose-audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: examples/prose-audit
+
+jobs:
+  self-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Self-tests (inventory, classification stub, prune rule)
+        run: python -m unittest discover -s tests -v
+      - name: Inventory and pre-registered prune rule
+        run: |
+          python inventory.py
+          python prune.py

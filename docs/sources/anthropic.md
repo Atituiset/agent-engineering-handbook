@@ -163,7 +163,7 @@ Anthropic 内部有数百个在用 skills，可归为九类（如库/SDK 使用�
 ### AN23 · A harness for every task: dynamic workflows in Claude Code {#an23}
 **机构**：Anthropic（claude.dev 博客）｜**日期**：2026-06-02｜[原文](https://claude.com/blog/a-harness-for-every-task-dynamic-workflows-in-claude-code)
 
-介绍 Claude Code 可以按任务动态编写并编排自己的多智能体 harness（扇出并行、验证者智能体等），以及最能发挥其作用的使用模式。代表了「harness 本身也可以由智能体生成」的方向。
+介绍 Claude Code 可以按任务动态编写并编排自己的多智能体 harness（扇出并行、验证者智能体等），以及最能发挥其作用的使用模式。代表了「harness 本身也可以由智能体生成」的方向。同文的 X 长文版见 [XT-043](/sources/x/tools#xt-043)。
 
 ### AN24 · Harness design for long-running application development {#an24}
 **机构**：Anthropic｜**日期**：2026-03-24｜[原文](https://www.anthropic.com/research/harness-design-long-running-apps)
