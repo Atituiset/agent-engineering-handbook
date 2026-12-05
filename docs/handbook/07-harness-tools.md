@@ -56,7 +56,7 @@ Skills 是「文件夹 + SKILL.md + 脚本/资源」，启动时只看名称与�
 
 Simon Willison 认为 skills 可能比 MCP 更具影响力，因为它的简洁（[PR06](/sources/practitioners#pr06)）。Greg Brockman 要求 OpenAI 团队把让 Codex 做过的事都写成 skill 并提交到共享仓库（[X04](/sources/x-posts#x04)）。
 
-**注意**：skill 可能不被调用（[VD11](/sources/vendors#vd11) 中 56% 的用例没调用）。必须执行的流程不要只靠 skill，要用 hook 或明确的命令触发。
+**注意**：skill 可能不被调用（[VD11](/sources/vendors#vd11) 中 56% 的用例没调用）。必须执行的流程不要只靠 skill，要用 hook 或明确的命令触发。一份 skill 或规则文件要不要继续占着上下文，可以先盘点、能检查的改成 lint，再用盲法消融看较大的那组文字有没有赢过更小的（[第 02 章 §8](./02-context-engineering#prose-audit)，作者观点）。
 
 > **现成的 skills 去哪找**：各大厂官方仓库、GitHub 高星技能集、各工具的加载路径对照，以及引入第三方 skill 的安全审查清单，见 [第 13 章 · Skills 生态](./13-skills-catalog)。
 

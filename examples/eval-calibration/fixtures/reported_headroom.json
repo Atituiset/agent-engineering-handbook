@@ -1,0 +1,7 @@
+{
+  "source": "EV21",
+  "label": "团队自报",
+  "held_out": 128,
+  "selected_because_base_struggled": 78,
+  "note": "转录自 LangChain 2026-12-02 博客，不是本示例测出来的。"
+}

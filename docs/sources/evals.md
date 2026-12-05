@@ -1,8 +1,8 @@
 # 智能体评测专题（2026-11 新增）
 
-> 第 16 章 [智能体评测](/handbook/16-agent-evals) 新引用的来源：评测作弊与评分器隔离、LLM 裁判的偏差与版本漂移、基准的噪声与污染、代码评审与漏洞检测的评测方法，以及主流评测框架的官方文档。编号 EV01–EV20。
+> 第 16 章 [智能体评测](/handbook/16-agent-evals) 新引用的来源：评测作弊与评分器隔离、LLM 裁判的偏差与版本漂移、基准的噪声与污染、代码评审与漏洞检测的评测方法、主流评测框架的官方文档，以及从生产轨迹建评测集并微调（EV21）。编号 EV01–EV21。
 >
-> 每条都在 2026-11-24 实际打开核对过：论文读了 arXiv 页面或全文，框架读了官方文档首页与相关页面，许可证读了仓库里的 LICENSE 文件。引文为英文原句。论文里的数字都是**作者自报**，厂商文档里的说法是**厂商自报**，本手册没有复现（第 16 章 §7 的玩具示例除外）。
+> EV01–EV20 在 2026-11-24 实际打开核对过：论文读了 arXiv 页面或全文，框架读了官方文档首页与相关页面，许可证读了仓库里的 LICENSE 文件。引文为英文原句。论文里的数字都是**作者自报**，厂商文档里的说法是**厂商自报**，本手册没有复现（第 16 章 §7 的玩具示例除外）。EV21 于 2026-12-05 打开博客原文核对，文中数字在第 16 章标为**团队自报**。
 >
 > 第 16 章还大量复用了已有条目：[AN31](./anthropic#an31)、[QT01](./quality/tools#qt01)、[QT13](./quality/tools#qt13)、[QP12](./quality/practitioners#qp12)、[QX14](./quality/x#qx14)、[RS10](./research#rs10)、[RS11](./research#rs11)、[OA11](./openai#oa11)、[QR02](./quality/research#qr02)、[QR05](./quality/research#qr05)、[QB03](./quality/bigtech#qb03)、[OS16](./open-source#os16)，以及国内团队的 [CN02](./chinese#cn02)、[CN40](./chinese#cn40)、[AL11](./quality/research#al11)、[AL22](./quality/chinese#al22)、[AL29](./quality/chinese#al29)、[AL31](./quality/research#al31)、[BD08](./quality/research#bd08)、[BD16](./quality/chinese#bd16)、[BD17](./quality/chinese#bd17)、[QC07](./quality/chinese#qc07)、[TX22](./security#tx22)。
 
@@ -197,3 +197,16 @@ Anthropic 在自己的 Kubernetes 集群上跑 Terminal-Bench 2.0，分数与官
 > "Agent Evaluation Mode: Drives benchmarks (e.g. GSM8K, AIME, SWE-bench Agentic) inside a controlled multi-turn AgentLoop"
 
 **证据类型**：开源仓库 README（团队自述）
+
+## 从生产轨迹建评测集 {#from-traces}
+
+### EV21 · Fine-tuning an open model on our docs agent's traces {#ev21}
+**机构**：LangChain｜**日期**：2026-12-02｜[原文](https://www.langchain.com/blog/fine-tuning-an-open-model-on-our-docs-agents-traces)
+
+用 Chat LangChain（回答 LangChain 技术栈文档和公开支持知识库问题的助手）的生产轨迹建评测集，并微调 GLM 5.3 Flash，之后把它换成主模型。一个内部智能体把轨迹收成使用模式，再生成带答案要点和自动判分器的任务；留出集 128 题，其中 78 题因为基座做不好才选入，以便看出训练有没有推动分数。判分是 1（正确且完整）、0（没达到）、−0.5（自信地错），每题 8 次尝试取平均。他们检查更强的模型是否排在更弱的上面、同一条运行判两次分数是否相同，并用模型审判分器的决定，改到有一轮不再发现错误。模拟环境按生产配置搭建。三种训练方法里，教师轨迹上的 SFT 涨 0.052（自蒸馏对照只涨 0.014），GRPO 涨 0.037，只训最终答案的 DPO 涨 0.056，他们部署了 DPO。软惩罚没能压住随分数一起上升的工具调用，硬上限则让分数掉到基座以下。上线前把流量均分给微调版、基座和当时的生产模型，用线上评测看质量和延迟，再加「回答从简」把超过 30 秒的比例从 18.7% 降到 5.9%。博客没有给置信区间。
+
+> "A model's score is its average over 8 attempts at each question."
+
+> "Offline evals need headroom to show whether training actually moved the model."
+
+`团队自报、尚未独立验证`

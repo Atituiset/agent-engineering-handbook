@@ -6,7 +6,7 @@
 
 - 本章只收**可直接复制**的清单与模板，理由与证据都在对应章节，每条后面的编号可回查来源。
 - 新仓库从第 1 节「第一周清单」开始；写规则前先用第 5 节判断它该放在哪一层。
-- 流水线与合并门禁看第 11 节（摘自第 12 章），引入第三方 skill 看第 12 节（摘自第 13 章），分层评审门禁看第 14 节，动态工作流与多智能体编排看第 15 节。
+- 流水线与合并门禁看第 11 节（摘自第 12 章），引入第三方 skill 看第 12 节（摘自第 13 章），分层评审门禁看第 14 节，动态工作流与多智能体编排看第 15 节，写给智能体的散文看第 16 节。
 - 每换一代模型，用第 10 节复盘 harness，删掉不再需要的东西。
 
 > 可直接复制使用的清单与模板。每条后面的编号可回查来源。
@@ -196,8 +196,13 @@
 - [ ] 同时记录成本、token 和延迟分位数
 - [ ] 线上 trace 抽样打分，失败样本回流进回归集（[第 16 章 §4](./16-agent-evals#online)）
 - [ ] 引用基准分数时注明版本、试验次数、置信区间和资源配置（[EV06](/sources/evals#ev06)）
+- [ ] 从生产轨迹按使用模式生成任务时，每题有答案要点和自动判分器，评测环境镜像生产配置（[第 16 章 §9](./16-agent-evals#trace-to-train)）
+- [ ] 留出集若故意选基座做不好的题，报告里写明入选比例，不把分差说成全量流量上的提升
+- [ ] 判分把「自信地错」和「没达到」分开；同一条运行判两次必须得到同一分数；更强的模型必须排在更弱的上面
+- [ ] 分数上涨时同时看工具调用次数；奖励跟调用次数正相关时，先查是不是被「多调工具」刷高
+- [ ] 全量切换前先做流量分流，用线上评测看质量和延迟长尾，再决定是否接全部流量
 
-可运行的最小示例见 [`examples/evals/`](https://github.com/Atituiset/agent-engineering-handbook/tree/main/examples/evals)。
+可运行的最小示例见 [`examples/evals/`](https://github.com/Atituiset/agent-engineering-handbook/tree/main/examples/evals)。轨迹建集、1 / 0 / −0.5 计分、判两次、排名和选择效应报告见 [`examples/eval-calibration/`](https://github.com/Atituiset/agent-engineering-handbook/tree/main/examples/eval-calibration)。
 
 ## 14. 分层评审门禁（摘自第 05、06、16 章） {#review-gates}
 
@@ -263,6 +268,19 @@
 - [ ] 交接记录有固定字段：被交出的 Dispatch ID、做了什么、未决问题、产物路径（相对路径）
 - [ ] 切换 harness 时只补它缺的轮次，复用原会话；注意提示缓存会过期
 - [ ] 用 CLI 接入编排工具时，命令自带参数校验和清楚的报错
+
+## 16. 写给智能体的散文（摘自第 02 章 §8） {#prose-audit-checklist}
+
+可复制的提示词在 [`examples/prose-audit/templates/prose-audit-prompt.zh.md`](https://github.com/Atituiset/agent-engineering-handbook/blob/main/examples/prose-audit/templates/prose-audit-prompt.zh.md)。盘点和删减规则的示例在 [`examples/prose-audit/`](https://github.com/Atituiset/agent-engineering-handbook/tree/main/examples/prose-audit)。来源是作者观点，帖子没有分数（[XC-046](/sources/x/context#xc-046)）。
+
+- [ ] 列出每一份 AGENTS.md、skill、规则和规格文档，记下字节数
+- [ ] 每条主张归入一类：复述代码或类型（删）、可以机械执行（先写成 lint / 类型 / 测试，再删散文）、无法再化约的判断（只有短才留下）
+- [ ] 根目录说明只保留自动检查抓不到的事
+- [ ] 跑评测之前先写下删减规则。帖子里的例子是：较大的那组文字，除非中位数比更小的那组至少高 2 分，否则丢掉。2 分是例子，不是结果
+- [ ] 每种条件 3 次全新的隔离重复；提交之间只差被测的文字。A 为全部说明，B 为领域说明，C 为最短根说明
+- [ ] 核对过程记录：文件是被打开了，还是只出现在系统提示里
+- [ ] 打分只看去掉分支名、SHA 和笔记之后的 diff 与构建产物；裁判用另一个模型，并加上自动探测测试
+- [ ] 记分表要写出从未打开的文档、文字在哪里有帮助或有害；没通过规则的删掉。反复出现的失败写成测试或 lint
 
 ## 与传统软件工程认知的对比
 

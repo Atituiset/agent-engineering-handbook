@@ -1,6 +1,6 @@
 # X 精选 · 上下文与说明文件
 
-> 45 条精选帖子，按发帖日期（UTC）排序。每条都有原帖链接；摘要忠于原文，引文为原帖逐字摘录。**作者自述**为个人经验，厂商员工谈自家产品时请视为**厂商自报**。原则标签为关键词自动归类，见 [共识度/佐证](/compare/evidence)。
+> 46 条精选帖子，按发帖日期（UTC）排序（XC-046 为 2026-12 补录，按编号追加在末尾）。每条都有原帖链接；摘要忠于原文，引文为原帖逐字摘录。**作者自述**为个人经验，厂商员工谈自家产品时请视为**厂商自报**。原则标签为关键词自动归类，见 [共识度/佐证](/compare/evidence)。
 
 [[toc]]
 
@@ -408,3 +408,14 @@ Vic TALK 转述 Codex 负责人对新模型体验粗糙的回应，并把官方�
 > "直接放进项目或全局的 AGENTS.md 就行"
 
 原则：[P01](/compare/evidence#p01) [P02](/compare/evidence#p02) [P03](/compare/evidence#p03) [P06](/compare/evidence#p06) [P10](/compare/evidence#p10) [P14](/compare/evidence#p14) [P15](/compare/evidence#p15) [P16](/compare/evidence#p16) [P18](/compare/evidence#p18)
+
+### XC-046 · 写给智能体的散文是负担：盘点、换成检查，再用盲法消融决定去留 {#xc-046}
+**作者**：lauren（@poteto）｜**日期**：2026-12-03｜[主张](https://x.com/poteto/status/2128593148456898836)｜[提示词](https://x.com/poteto/status/2128595523787431957)
+
+两条帖子。上一条的主张是：代码库里的非结构化文字多半甚至全部都是负担；要较真就跑评测，这些文字可能让模型变差；更好的做法是把意图写进代码，让说明变成不必要。下一条是一条可以照着做的提示词：盘点每一份 AGENTS.md、skill、cursor rule 和架构/规格文档的字节数，把每条主张分成「复述代码或类型」（删）、「可以机械执行」（改成 linter、编译检查、带类型的 API 或测试，再删散文）、「无法再化约的判断」（只有短才留下）；先把能执行的规则挪进 CI，把根说明缩到检查抓不到的事；然后做盲法消融——1 到 2 个真实任务、客观量表和压力测试，跑之前登记删减规则（例子是较大的文字集除非中位数比更小的至少高 2 分，否则丢掉），三种条件各 3 次隔离重复，提交之间只差被测文字（全部说明、只留领域说明、只留最短根说明），核对文件是被打开还是只躺在系统提示里，只给去掉分支名、SHA 和笔记的 diff 与构建产物打分。没通过规则的删掉，反复失败写成测试或 lint。帖子没有报告任何分数。2 分是规则的例子。属**作者观点**。
+
+> "most if not all of the unstructured text you have in your codebase is a liability"
+
+> "drop the larger text set unless its median beats the smaller set by at least 2 points"
+
+原则：[P02](/compare/evidence#p02) [P03](/compare/evidence#p03) [P04](/compare/evidence#p04)（手工标注，未计入共识度统计）
