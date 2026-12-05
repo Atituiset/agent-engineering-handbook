@@ -105,7 +105,7 @@ GitHub 给 Copilot 云端智能体内置的护栏可以作为基线：智能体�
 
 ## 8. 多个 harness 一起干活：信箱、发件箱与交接 {#orchestration}
 
-前面几节讲的是把任务交给**一个**云端智能体。如果要让 Claude Code、Codex 这类彼此隔离的 harness 组成团队，难点就不在提示词，而是一堆具体的系统工程问题。本节依据 Erwin 的文章（edison_aware 的中译，[XT-044](/sources/x/tools#xt-044)）。它是**作者观点，没有评测数据**；文中对 T3 Code、Orca、Claude Code Agent Teams、Codex Multi-Agent V2 实现方式的描述是作者转述，手册没有逐一核对这些产品的实现，所以下面写作「据该文」。可运行示例在 [`examples/orchestration/`](https://github.com/Atituiset/agent-engineering-handbook/tree/main/examples/orchestration)，只是结构演示。
+前面几节讲的是把任务交给**一个**云端智能体。如果要让 Claude Code、Codex 这类彼此隔离的 harness 组成团队，难点就不在提示词，而是一堆具体的系统工程问题。本节依据 Erwin 的文章（edison_aware 的中译，[XT-044](/sources/x/tools#xt-044)）。它是**作者观点，没有评测数据**；文中对 T3 Code、Orca、Claude Code Agent Teams、Codex Multi-Agent V2 实现方式的描述是作者转述，手册没有逐一核对这些产品的实现，所以下面写作「据该文」。逐段阅读笔记见 [Edison 译 Erwin：从零设计多 Agent 编排工具](/notes/2026-12-05-edison-erwin-multi-agent-orchestration)。可运行示例在 [`examples/orchestration/`](https://github.com/Atituiset/agent-engineering-handbook/tree/main/examples/orchestration)，只是结构演示。
 
 ### 8.1 harness 与编排工具
 

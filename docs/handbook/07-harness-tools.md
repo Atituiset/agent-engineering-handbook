@@ -73,7 +73,7 @@ Armin Ronacher 质疑 MCP 的可组合性与 token 成本，主张让模型写�
 
 **取舍**：内部工具优先做成好用的 CLI（人和智能体都能用、可脚本化、可测试）；需要认证、跨应用或供应商已提供的集成用 MCP；注意每个 MCP 服务器都扩大攻击面。远程 MCP 服务器按规范要走 OAuth 2.1 授权，并且不得透传令牌；第三方服务器的工具描述本身可能藏着指令。接入前的审查清单见 [第 09 章 §3](./09-security#_3-供应链-新的攻击面)。
 
-**编排工具里的同一个选择**：当问题从「一个 harness 里的智能体怎么用工具」变成「编排工具把 Claude Code、Codex 这类彼此隔离的 harness 组成团队」时，同样的分歧出现在第一步——怎么让模型知道自己跑在编排工具里、并且能唤起其他智能体。Erwin 的文章（edison_aware 的中译，[XT-044](/sources/x/tools#xt-044)）把两条路对照如下，这是**作者观点，文中没有评测数据**：
+**编排工具里的同一个选择**：当问题从「一个 harness 里的智能体怎么用工具」变成「编排工具把 Claude Code、Codex 这类彼此隔离的 harness 组成团队」时，同样的分歧出现在第一步——怎么让模型知道自己跑在编排工具里、并且能唤起其他智能体。Erwin 的文章（edison_aware 的中译，[XT-044](/sources/x/tools#xt-044)）把两条路对照如下，这是**作者观点，文中没有评测数据**。逐段阅读笔记见 [Edison 译 Erwin：从零设计多 Agent 编排工具](/notes/2026-12-05-edison-erwin-multi-agent-orchestration)。
 
 | 维度 | MCP（文中举 T3 Code） | CLI + Skill（文中举 Orca） |
 | --- | --- | --- |
@@ -105,7 +105,7 @@ Armin Ronacher 质疑 MCP 的可组合性与 token 成本，主张让模型写�
 
 ## 循环与图：先写检查，边必须是真实数据依赖 {#loops-graphs}
 
-下面这套拆法来自 Hanako 的文章《Loops and Graphs》（[XR-015](/sources/x/review#xr-015)）。它是**作者观点**，文中没有评测数据，不能当成已验证的效果声明。和本章已引用的动态工作流（[AN23](/sources/anthropic#an23)）可以对照着看：后者是产品化的编排手段（扇出、对抗验证、循环直到结束），前者把「循环」和「图」分开讲，强调检查必须可程序判定。
+下面这套拆法来自 Hanako 的文章《Loops and Graphs》（[XR-015](/sources/x/review#xr-015)）。它是**作者观点**，文中没有评测数据，不能当成已验证的效果声明。和本章已引用的动态工作流（[AN23](/sources/anthropic#an23)）可以对照着看：后者是产品化的编排手段（扇出、对抗验证、循环直到结束），前者把「循环」和「图」分开讲，强调检查必须可程序判定。逐段阅读笔记见 [Hanako：Loops and Graphs——只批准最后一步](/notes/2026-12-05-hanako-loops-and-graphs)。
 
 - **循环**在一个节点里面：生产 → 检查 → 纠正 → 重复，直到变绿。没有能失败的检查，就只是调度器。检查要先写，并写成程序能判定的条件（见 [第 05 章 §9](./05-verification#evidence-gate)）。
 - **图**在节点之间：节点是有界的工作单元，边是真实的数据依赖。如果下一步并不读取上一步的输出，就不该画这条边，也不该空等。把「然后」当成边，是多余等待的常见来源。
@@ -139,7 +139,7 @@ Anthropic 观察到 harness 编码了「模型做不到什么」的假设，这�
 
 ## 10. 动态工作流：agent / pipeline / parallel 与隔离 {#dynamic-workflows}
 
-Anthropic Claude Code 团队的 Thariq Shihipar 与 Sid Bidasaria 介绍了动态工作流（dynamic workflows）：Claude 为当前任务现写一个 JavaScript 文件，用几个特殊函数拉起并协调子智能体，相当于「按任务现场写的 harness」（[XT-043](/sources/x/tools#xt-043)，内容基本相同的博客版见 [AN23](/sources/anthropic#an23)）。以下全部是**厂商员工的自述（作者自报）**，没有独立评测；作者自己也说最佳实践仍在形成。本节的可运行示例是 Python 版的结构演示，不是 Claude Code 的接口：[`examples/orchestration/`](https://github.com/Atituiset/agent-engineering-handbook/tree/main/examples/orchestration)。
+Anthropic Claude Code 团队的 Thariq Shihipar 与 Sid Bidasaria 介绍了动态工作流（dynamic workflows）：Claude 为当前任务现写一个 JavaScript 文件，用几个特殊函数拉起并协调子智能体，相当于「按任务现场写的 harness」（[XT-043](/sources/x/tools#xt-043)，内容基本相同的博客版见 [AN23](/sources/anthropic#an23)）。以下全部是**厂商员工的自述（作者自报）**，没有独立评测；作者自己也说最佳实践仍在形成。逐段阅读笔记见 [trq212：Claude Code 的动态工作流](/notes/2026-12-05-trq212-dynamic-workflows)。本节的可运行示例是 Python 版的结构演示，不是 Claude Code 的接口：[`examples/orchestration/`](https://github.com/Atituiset/agent-engineering-handbook/tree/main/examples/orchestration)。
 
 ### 10.1 为什么要拆出去
 

@@ -85,6 +85,23 @@ const sourcesSidebar = [
   },
 ]
 
+const notesSidebar = [
+  {
+    text: '阅读笔记',
+    items: [
+      { text: '说明与索引', link: '/notes/' },
+      { text: 'Addy Osmani：代码评审', link: '/notes/2026-12-05-addy-osmani-claude-code-review' },
+      { text: 'Hanako：循环与图', link: '/notes/2026-12-05-hanako-loops-and-graphs' },
+      { text: 'trq212：动态工作流', link: '/notes/2026-12-05-trq212-dynamic-workflows' },
+      { text: 'Edison 译 Erwin：多 Agent 编排', link: '/notes/2026-12-05-edison-erwin-multi-agent-orchestration' },
+      { text: 'Grootendorst：Harness 图解', link: '/notes/2026-12-05-grootendorst-agent-harness-visual-guide' },
+      { text: 'LangChain：线上轨迹微调', link: '/notes/2026-12-05-langchain-trace-finetune' },
+      { text: 'HarnessTax：Harness 值多少钱', link: '/notes/2026-12-05-harnesstax-how-much-harness-matters' },
+      { text: 'onevcat：中大型项目治理', link: '/notes/2026-12-05-onevcat-surviving-large-codebases' }
+    ]
+  }
+]
+
 const librarySidebar = [
   {
     text: '全量库',
@@ -144,6 +161,7 @@ export default defineConfig({
       { text: '首页', link: '/' },
       { text: '实践手册', link: '/handbook/' },
       { text: '原始报告', link: '/sources/' },
+      { text: '阅读笔记', link: '/notes/' },
       { text: '全量库', link: '/library/' },
       { text: '对比与取舍', link: '/compare/' },
       { text: '关于', link: '/about' }
@@ -151,6 +169,7 @@ export default defineConfig({
     sidebar: {
       '/handbook/': handbookSidebar,
       '/sources/': sourcesSidebar,
+      '/notes/': notesSidebar,
       '/library/': librarySidebar,
       '/compare/': [
         {
