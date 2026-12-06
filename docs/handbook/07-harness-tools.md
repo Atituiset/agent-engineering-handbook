@@ -27,6 +27,8 @@ Dex Horthy 把 harness engineering 定义为：设计一个现成智能体的**�
 | MCP 服务器 / CLI | 智能体 | 工具可用 ≠ 被正确使用 | 外部系统、内部工具 | [OS12](/sources/open-source#os12) |
 | 权限与沙箱 | 软件 | **确定性** | 能做什么、不能做什么 | [AN26](/sources/anthropic#an26)、[AN27](/sources/anthropic#an27) |
 
+Yarchi 把 harness 收成循环、工具、记忆、状态、权限、验证六个决定的清单，逐段笔记见 [Yarchi：如何设计 Agent Harness——六个决定](/notes/2026-12-06-yarchi-agent-harness-six-decisions)；其中「谁说完成」对应 [第 06 章](./06-review-collaboration) 的分层评审和 [第 16 章](./16-agent-evals) 的评测集，文中数字大多没给出处。
+
 另一个常见的术语是 **A2A（Agent2Agent）**：它是让不同厂商的智能体相互发现、通信和委派任务的开放协议。按官方的定位，MCP 连接智能体与工具和数据，A2A 连接智能体与智能体（[OS17](/sources/open-source#os17)）。对多数编码工作流来说，它目前属于平台层，本手册不展开。
 
 ## 2. 从朴素开始

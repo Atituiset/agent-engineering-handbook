@@ -29,7 +29,7 @@ Claude Code 团队的做法是**多层而非单一闸门**（[AN19](/sources/ant
 
 > "We think 'did a human read the code?' is an imprecise proxy for 'what could go wrong with this change, and which check—automated or human—is the right one to catch it?'"
 
-2026-10-15 的官方博文（[AN19](/sources/anthropic#an19)）和 2026-10-26 Addy Osmani 改写的 [X 长文](https://x.com/addyosmani/status/2114604912520921136)把这六层写得更具体。对这篇改写的逐段阅读笔记见 [Addy Osmani：Claude Code 团队如何做代码评审](/notes/2026-12-05-addy-osmani-claude-code-review)。落地时注意三条界限：
+2026-10-15 的官方博文（[AN19](/sources/anthropic#an19)）和 2026-10-26 Addy Osmani 改写的 [X 长文](https://x.com/addyosmani/status/2114604912520921136)把这六层写得更具体。对这篇改写的逐段阅读笔记见 [Addy Osmani：Claude Code 团队如何做代码评审](/notes/2026-12-05-addy-osmani-claude-code-review)。Versun 把同一篇团队长文收成个人可用的九条，并标出转述与他自己加的部分，见 [Versun：把 Anthropic 的代码评审方法压缩成个人可用的九条](/notes/2026-12-06-versun-code-review-tips)。落地时注意三条界限：
 
 1. **托管产品和团队内部流程不是一回事。** 官方产品文档写明：托管 Code Review 默认只读 diff 与周围代码，不构建、不运行代码；评审本身不批准、不阻断 PR；`REVIEW.md` 从基础分支或默认分支读取，绝不采用本次 PR 自己的改写（[AN41](/sources/anthropic#an41)）。PR 前的可运行证据、可阻断的 CI 和批准规则，要另外部署。
 2. **团队自报的结果没有对照实验。** 文中称 Claude 写了 Claude Code 约 90% 的代码；2026 年 6–9 月，合并到 Claude Code 仓库的 PR 数翻倍以上，回滚占比下降 40% 以上；研究预览上线后，内部 PR 中出现实质性评审意见的比例从 16% 升到 54%。这些都是团队自报，没有对照实验，也没有给出绝对值，不能当成「换一套流程就会得到同样涨幅」的证据。
@@ -118,6 +118,8 @@ Greg Brockman 给 OpenAI 团队的要求：**确保每段合并的代码都有�
 - **多智能体投票降低误报**（[AN19](/sources/anthropic#an19)）。
 - **按计划与准则检查**：Google Conductor 的 verify 步骤检查代码是否符合计划与准则（[BT04](/sources/bigtech#bt04)）。
 - **不要神化**：Boris Cherny 的维护例程开了 388 个 PR，经 AI 评审 + 人工评审后合并 180 个（[X09](/sources/x-posts#x09)）——过半被拒，说明人工把关仍然必要。
+
+五套公开技能仓库核对后的共同做法（产出者与检验者隔离上下文、阶段结果落盘、人来批准）见 [Jasper 转发的「五套免费 AI 配置」：逐项核查与共同原则](/notes/2026-12-06-jasper-five-free-ai-configs)，其中 Cloudflare 的数字为厂商自报。
 
 ## 7. 认知债与团队理解
 
