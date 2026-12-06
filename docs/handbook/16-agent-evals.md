@@ -373,7 +373,7 @@ Right Verdict, Right Reason? 这篇论文给出了一套更严格的做法（[EV
 
 ## 9. 从线上轨迹到可训练的评测集：建集 → 校准判分器 → 训练 → 线上分流验证 {#trace-to-train}
 
-LangChain 在 2026-12-02 的博客里写了他们如何用 Chat LangChain 的生产轨迹微调一个开放权重模型，并把它换成这个文档助手的主模型（[EV21](/sources/evals#ev21)）。Chat LangChain 根据 LangChain 技术栈的文档和公开支持知识库回答问题。下面的数字全部是**团队自报**，博客没有给置信区间，本手册没有复现。只证明机制的夹具示例在 [`examples/eval-calibration/`](https://github.com/Atituiset/agent-engineering-handbook/tree/main/examples/eval-calibration)，说明在 §9.8。
+LangChain 在 2026-12-02 的博客里写了他们如何用 Chat LangChain 的生产轨迹微调一个开放权重模型，并把它换成这个文档助手的主模型（[EV21](/sources/evals#ev21)）。Chat LangChain 根据 LangChain 技术栈的文档和公开支持知识库回答问题。下面的数字全部是**团队自报**，博客没有给置信区间，本手册没有复现。对这篇博文的逐段阅读笔记见 [LangChain：用线上轨迹微调开源模型](/notes/2026-12-05-langchain-trace-finetune)。只证明机制的夹具示例在 [`examples/eval-calibration/`](https://github.com/Atituiset/agent-engineering-handbook/tree/main/examples/eval-calibration)，说明在 §9.8。
 
 ### 9.1 建集：把轨迹收成使用模式，再写成带答案的任务 {#trace-tasks}
 
