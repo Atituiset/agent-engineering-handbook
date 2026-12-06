@@ -162,6 +162,8 @@
 - [ ] 翻看智能体的自动记忆，删掉过时或错误的条目（[AN02](/sources/anthropic#an02)）
 - [ ] 看成本：每个合并 PR 的成本、缓存命中率、按模型的花费（[AN38](/sources/anthropic#an38)、[第 08 章 §8](./08-team-process#_8-遥测-看见智能体在做什么)）
 
+症状先对到环境、反馈或流程再改，分诊表见 [Whitemon：Harness、Loop、Graph 三层——逐项核查与取舍](/notes/2026-12-06-whitemon-harness-loop-graph)。
+
 ## 11. CI 与合并门禁（摘自第 12 章）
 
 - [ ] 主分支规则集：必需检查 + 至少一位人工批准 + 禁止绕过；智能体账号不在可批准者之列，发起任务的人也不能批准该 PR（[QT15](/sources/quality/tools#qt15)、[QT16](/sources/quality/tools#qt16)）

@@ -107,7 +107,7 @@ Armin Ronacher 质疑 MCP 的可组合性与 token 成本，主张让模型写�
 
 ## 循环与图：先写检查，边必须是真实数据依赖 {#loops-graphs}
 
-下面这套拆法来自 Hanako 的文章《Loops and Graphs》（[XR-015](/sources/x/review#xr-015)）。它是**作者观点**，文中没有评测数据，不能当成已验证的效果声明。和本章已引用的动态工作流（[AN23](/sources/anthropic#an23)）可以对照着看：后者是产品化的编排手段（扇出、对抗验证、循环直到结束），前者把「循环」和「图」分开讲，强调检查必须可程序判定。逐段阅读笔记见 [Hanako：Loops and Graphs——只批准最后一步](/notes/2026-12-05-hanako-loops-and-graphs)。
+下面这套拆法来自 Hanako 的文章《Loops and Graphs》（[XR-015](/sources/x/review#xr-015)）。它是**作者观点**，文中没有评测数据，不能当成已验证的效果声明。和本章已引用的动态工作流（[AN23](/sources/anthropic#an23)）可以对照着看：后者是产品化的编排手段（扇出、对抗验证、循环直到结束），前者把「循环」和「图」分开讲，强调检查必须可程序判定。逐段阅读笔记见 [Hanako：Loops and Graphs——只批准最后一步](/notes/2026-12-05-hanako-loops-and-graphs)。Whitemon 的 loop 与 graph 和这里高度重叠，多出来的是 harness 层和症状分诊，见 [Whitemon：Harness、Loop、Graph 三层——逐项核查与取舍](/notes/2026-12-06-whitemon-harness-loop-graph)；这篇没有自己的数据。
 
 - **循环**在一个节点里面：生产 → 检查 → 纠正 → 重复，直到变绿。没有能失败的检查，就只是调度器。检查要先写，并写成程序能判定的条件（见 [第 05 章 §9](./05-verification#evidence-gate)）。
 - **图**在节点之间：节点是有界的工作单元，边是真实的数据依赖。如果下一步并不读取上一步的输出，就不该画这条边，也不该空等。把「然后」当成边，是多余等待的常见来源。

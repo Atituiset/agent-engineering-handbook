@@ -27,3 +27,4 @@ date: 2026-12-05
 - [Versun：把 Anthropic 的代码评审方法压缩成个人可用的九条](./2026-12-06-versun-code-review-tips) — 对 Claude Code 团队评审长文的个人版浓缩：逐条对照原文，分清转述与作者自己加的 checkpoint 基线、角色分离和评审 artifact。文中数字均为原文团队自报，作者本人没有给出新数据。
 - [Jasper 转发的「五套免费 AI 配置」：逐项核查与共同原则](./2026-12-06-jasper-five-free-ai-configs) — 逐项核对 Matt Pocock、Addy Osmani、Cloudflare、Obsidian、Google 五个技能仓库的说法，并抽出共同原则：产出者与检验者隔离上下文、阶段结果落盘、人来批准。文中 Cloudflare 数字为厂商自报，星数为 12 月 6 日读到的当前值。
 - [pstack：先深入再提速的 Agent 编码工作流](./2026-12-06-pstack-guide-go-deep-first) — 把「复述目标、先证明、再并行」写成 skill 与 playbook 的工作流：证明阶梯、只留能复跑的发现、缺口不算通过、先消除共享再加锁。没有任何效果数据，成本与自治默认值需自行兜底；教程示例为虚构，检查报告数字为工具产出。
+- [Whitemon：Harness、Loop、Graph 三层——逐项核查与取舍](./2026-12-06-whitemon-harness-loop-graph) — 用 harness、loop、graph 三层解释 agent 为什么不靠谱，附症状分诊表；引用基本准确，但自身没有数据，loop 与 graph 部分与 Hanako 高度重叠。文中 OpenAI 数字为团队自报，Anthropic 描述为厂商自述。
