@@ -102,7 +102,8 @@ const notesSidebar = [
       { text: 'Versun：个人版评审九条', link: '/notes/2026-12-06-versun-code-review-tips' },
       { text: 'Jasper：五套免费 AI 配置', link: '/notes/2026-12-06-jasper-five-free-ai-configs' },
       { text: 'pstack：先深入再提速', link: '/notes/2026-12-06-pstack-guide-go-deep-first' },
-      { text: 'Whitemon：Harness、Loop、Graph 三层', link: '/notes/2026-12-06-whitemon-harness-loop-graph' }
+      { text: 'Whitemon：Harness、Loop、Graph 三层', link: '/notes/2026-12-06-whitemon-harness-loop-graph' },
+      { text: 'servasyy：Orca 九个 Bot 团队', link: '/notes/2026-12-09-servasyy-orca-nine-bot-team' }
     ]
   }
 ]

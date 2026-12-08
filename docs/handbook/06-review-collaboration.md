@@ -39,7 +39,7 @@ Claude Code 团队的做法是**多层而非单一闸门**（[AN19](/sources/ant
 
 ### 六层的可操作细则 {#six-layers}
 
-1. **PR 前验证。** 要求智能体交出可运行证据（测试、构建、截图对比），而不是只说「做完了」；再用**没有写代码历史的新上下文**子代理审 diff（[AN19](/sources/anthropic#an19)、[AN01](/sources/anthropic#an01)）。证据门禁脚本见 [第 05 章 §9](./05-verification#evidence-gate)。
+1. **PR 前验证。** 要求智能体交出可运行证据（测试、构建、截图对比），而不是只说「做完了」；再用**没有写代码历史的新上下文**子代理审 diff（[AN19](/sources/anthropic#an19)、[AN01](/sources/anthropic#an01)）。证据门禁脚本见 [第 05 章 §9](./05-verification#evidence-gate)。复核只读、在副本里造反例再打回的个人做法见 [servasyy：用 Orca 把多个编码智能体编成「9 人团队」——逐项核查与取舍](/notes/2026-12-09-servasyy-orca-nine-bot-team)；这里不引用文中的耗时与发现数字。
 2. **每个 PR 的多代理 AI 审查。** 多个智能体并行找问题，另一次投票过滤误报；意见按 `Important` / `Nit` / `Pre-existing` 分级；`Important` 必须修，或关闭线程并写明理由。托管产品提供 Quick / Standard / Deep 三档，在「漏掉一个缺陷的代价」更高的仓库用 Deep（[AN41](/sources/anthropic#an41)）。
 3. **可阻断合并的安全审查。** 未关闭的安全发现会挡住合并；误报同样要写理由关闭。
 4. **阻断性 CI。** lint、类型检查、测试、构建在独立 runner 上跑，智能体改不了、也批不准。PR 模板应包含「如何测试」「风险」「如何回滚」。流水线示例见 [第 12 章](./12-quality-cicd#examples)。
