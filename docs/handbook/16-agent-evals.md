@@ -44,6 +44,8 @@ Anthropic 把评测拆成任务、试验（trial）、评分器、过程记录�
 - **要有「不该做」的题。** 阿里的 AACR-Bench 除了 200 个真实 PR，还附了 155 个 PR 的负样本集，度量的是评审该不该保持沉默（[AL11](/sources/quality/research#al11)）。只有正样本的评测会奖励「多报」。
 - **按领域建。** 支付宝的 PIBench 在真实支付集成任务上比较「带 skill / 不带 skill」两种条件的 rubric 通过率（[AL31](/sources/quality/research#al31)），这也是评估 skill 本身价值的思路（[第 13 章](./13-skills-catalog)）。
 
+一次失败要先记成教训和所属层（缺的能力、缺的检查，或步骤切错），再决定写成规则还是评测样本，见 [Whitemon：Harness、Loop、Graph 三层——逐项核查与取舍](/notes/2026-12-06-whitemon-harness-loop-graph)。
+
 ### 1.3 评分器：能确定性就确定性
 
 按可靠程度排：

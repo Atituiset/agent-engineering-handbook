@@ -98,7 +98,7 @@ GitHub Copilot 也有类似的跨会话记忆，与单次会话的上下文分�
 
 ## 8. 审计写给智能体的散文，再用盲法消融看它配不配占窗口 {#prose-audit}
 
-lauren（@poteto）在 2026-12-03 写了两条帖子（[XC-046](/sources/x/context#xc-046)）：代码库里那些没有结构的说明，本身可能是负担。这是**作者观点**。帖子没有给出任何分数，下面也不补数字。能在本地跑的只有盘点和事先登记的删减规则，见 [`examples/prose-audit/`](https://github.com/Atituiset/agent-engineering-handbook/tree/main/examples/prose-audit)。评测该怎么盲、裁判该怎么和生成分开，见 [第 16 章 §2](./16-agent-evals#judge) 和 [§3](./16-agent-evals#trajectory)。
+lauren（@poteto）在 2026-12-03 写了两条帖子（[XC-046](/sources/x/context#xc-046)）：代码库里那些没有结构的说明，本身可能是负担。这是**作者观点**。帖子没有给出任何分数，下面也不补数字。能在本地跑的只有盘点和事先登记的删减规则，见 [`examples/prose-audit/`](https://github.com/Atituiset/agent-engineering-handbook/tree/main/examples/prose-audit)。评测该怎么盲、裁判该怎么和生成分开，见 [第 16 章 §2](./16-agent-evals#judge) 和 [§3](./16-agent-evals#trajectory)。同一作者把「复述目标、先证明、再并行」写成 skill 与 playbook 的笔记见 [pstack：先深入再提速的 Agent 编码工作流](/notes/2026-12-06-pstack-guide-go-deep-first)。
 
 ### 8.1 主张：意图写进代码，说明才不必要 {#prose-thesis}
 

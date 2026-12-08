@@ -97,7 +97,12 @@ const notesSidebar = [
       { text: 'Grootendorst：Harness 图解', link: '/notes/2026-12-05-grootendorst-agent-harness-visual-guide' },
       { text: 'LangChain：线上轨迹微调', link: '/notes/2026-12-05-langchain-trace-finetune' },
       { text: 'HarnessTax：Harness 值多少钱', link: '/notes/2026-12-05-harnesstax-how-much-harness-matters' },
-      { text: 'onevcat：中大型项目治理', link: '/notes/2026-12-05-onevcat-surviving-large-codebases' }
+      { text: 'onevcat：中大型项目治理', link: '/notes/2026-12-05-onevcat-surviving-large-codebases' },
+      { text: 'Yarchi：Harness 六个决定', link: '/notes/2026-12-06-yarchi-agent-harness-six-decisions' },
+      { text: 'Versun：个人版评审九条', link: '/notes/2026-12-06-versun-code-review-tips' },
+      { text: 'Jasper：五套免费 AI 配置', link: '/notes/2026-12-06-jasper-five-free-ai-configs' },
+      { text: 'pstack：先深入再提速', link: '/notes/2026-12-06-pstack-guide-go-deep-first' },
+      { text: 'Whitemon：Harness、Loop、Graph 三层', link: '/notes/2026-12-06-whitemon-harness-loop-graph' }
     ]
   }
 ]
