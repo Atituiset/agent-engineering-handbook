@@ -103,7 +103,10 @@ const notesSidebar = [
       { text: 'Jasper：五套免费 AI 配置', link: '/notes/2026-12-06-jasper-five-free-ai-configs' },
       { text: 'pstack：先深入再提速', link: '/notes/2026-12-06-pstack-guide-go-deep-first' },
       { text: 'Whitemon：Harness、Loop、Graph 三层', link: '/notes/2026-12-06-whitemon-harness-loop-graph' },
-      { text: 'servasyy：Orca 九个 Bot 团队', link: '/notes/2026-12-09-servasyy-orca-nine-bot-team' }
+      { text: 'servasyy：Orca 九个 Bot 团队', link: '/notes/2026-12-09-servasyy-orca-nine-bot-team' },
+      { text: 'ssldy：Agent 上下文工程', link: '/notes/2026-12-11-ssldy-agent-context-engineering' },
+      { text: 'Boris Cherny：软件奇点', link: '/notes/2026-12-23-boris-cherny-software-singularity' },
+      { text: 'Anthropic OSS Scanner 两个月成绩单', link: '/notes/2026-12-23-anthropic-oss-scanner-early-results' }
     ]
   }
 ]
